@@ -1,0 +1,53 @@
+/*
+  HARRIER palette. The only file that holds colour literals. Every value was sampled from an asset:
+  brand/LOGO HARRIER PNG.png            --ground #09111c (93% of pixels), --white #fcfcfc (mark, also the transparent PNG)
+  reference/HARRIER 1-6 (blue stage)    --ink-950 #000615, --ink-900 #01091c, --navy-900 #010b24, --navy-800 #021133,
+                                        --navy-700 #02143b, --navy-600 #021c53, --blue-600 #175ad5, --blue-500 #3787fa,
+                                        --ice-400 #648cda, --ice-300 #aac8fb (headline), --ice-100 #e6ebfb, --ice-50 #ecf3fd
+  reference/SAMPUL HARRIER (sea cover)  --sea-900 #001b33, --sea-700 #013354, --sea-500 #175579, --sea-300 #5787a8
+  The assets hold no green or red, so direction is carried by arrow glyph + sign; blue = up, sea = down.
+*/
+:root {
+  --ground: #09111c;
+  --white: #fcfcfc;
+  --ink-950: #000615;
+  --ink-900: #01091c;
+  --navy-900: #010b24;
+  --navy-800: #021133;
+  --navy-700: #02143b;
+  --navy-600: #021c53;
+  --blue-600: #175ad5;
+  --blue-500: #3787fa;
+  --ice-400: #648cda;
+  --ice-300: #aac8fb;
+  --ice-100: #e6ebfb;
+  --ice-50: #ecf3fd;
+  --sea-900: #001b33;
+  --sea-700: #013354;
+  --sea-500: #175579;
+  --sea-300: #5787a8;
+
+  --color-accent: var(--blue-500);
+  --bg: var(--ground);
+  --surface: var(--navy-800);
+  --surface-2: var(--navy-700);
+  --text: var(--white);
+  --muted: color-mix(in srgb, var(--ice-100) 68%, var(--sea-500));
+  --border: color-mix(in srgb, var(--ice-300) 20%, transparent);
+  --border-strong: color-mix(in srgb, var(--ice-300) 40%, transparent);
+  --hover: color-mix(in srgb, var(--ice-300) 10%, transparent);
+  --up: var(--blue-500);
+  --down: var(--sea-300);
+}
+.paper {
+  --bg: var(--ice-50);
+  --surface: var(--ice-100);
+  --surface-2: var(--white);
+  --text: var(--ground);
+  --muted: color-mix(in srgb, var(--ground) 62%, var(--sea-300));
+  --border: color-mix(in srgb, var(--ice-400) 34%, transparent);
+  --border-strong: color-mix(in srgb, var(--ice-400) 70%, transparent);
+  --hover: color-mix(in srgb, var(--ice-400) 14%, transparent);
+  --up: var(--blue-600);
+  --down: var(--sea-500);
+}

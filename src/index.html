@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harrier: every move on your terms</title>
+<meta name="description" content="Harrier designs Solana trading pilots, scripted or model-led. Includes a board of boosted tokens.">
+<meta name="theme-color" content="{{themeColor}}">
+<link rel="canonical" href="https://{{domain}}/">
+<meta property="og:title" content="Harrier">
+<meta property="og:image" content="https://{{domain}}/brand/harrier-logo.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="brand/harrier-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Harrier home"><img src="brand/harrier-mark.png" width="{{markW}}" height="{{markH}}" alt="Harrier logo"><span class="wordmark">Harrier</span></a>
+    <nav class="nav" aria-label="Page">{{navLinks}}</nav>
+    <div class="right">
+      <a class="btn btn-sm cta-sm" href="#markets">Live board</a>
+      <div class="social">{{social}}</div>
+    </div>
+  </div>
+  <div class="ca" id="ca-slot" data-state="{{caState}}">
+    <div class="wrap">
+      <span class="eyebrow">Harrier contract · Solana</span>
+      {{caButton}}
+    </div>
+  </div>
+</header>
+<nav class="navrow" aria-label="Page, compact"><div class="wrap" style="display:flex">{{navLinks}}</div></nav>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="mesh" aria-hidden="true"></div>
+  <canvas class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="layer" style="--depth:8"><div class="arc two"></div></div>
+    <div class="layer" style="--depth:16"><div class="arc"></div></div>
+    <div class="layer" style="--depth:4"><div class="floor"></div><div class="floor two"></div></div>
+    <div class="layer" style="--depth:28"><div class="bob" style="position:absolute;inset:0"><img class="hero-mark" src="brand/harrier-mark.png" width="{{markW}}" height="{{markH}}" alt=""></div></div>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-copy">
+      <span class="pill status rise" id="status" data-state="loading" role="status"><span class="dot"></span><span id="status-text">Tuning the feed</span></span>
+      <h1 id="hero-title">Every move.<br>On your<br><em>terms.</em></h1>
+      <script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var i=0;(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){if(c.nodeType!==3)return walk(c);var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t.trim())return f.append(t);var s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)})})(h)})(document.getElementById('hero-title'))</script>
+      <p class="hero-sub rise rise-2">Harrier is shaping scripted pilots, plus model-led ones, to hunt Solana launch feeds, curves, pools. You draw boundaries. Each fill should stay traceable, first buy through final sell.</p>
+      <p class="risk rise rise-3">Tokens can go to zero. No automated stop promises a price.</p>
+      <div class="actions rise rise-3">
+        <a class="btn btn-primary btn-lg" href="#markets">Open the board</a>
+        <a class="btn btn-lg" href="#walk">How it flies</a>
+        <a class="btn btn-lg" href="#follow"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Sample run</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-labelledby="token-title">
+  <div class="wrap">
+    <div class="row" style="gap:16px">
+      <span class="coin"><img src="brand/harrier-mark.png" width="{{markW}}" height="{{markH}}" alt=""></span>
+      <div><div class="eyebrow">Project coin</div><h2 id="token-title">Harrier</h2></div>
+    </div>
+    <div class="grow">
+      <div class="eyebrow">Mint, as published here</div>
+      <code class="mono">{{caText}}</code>
+      <p class="small">Copycats reuse names. Trust just this printed string.</p>
+    </div>
+    <div class="row">{{caActions}}</div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Boosted Solana tokens ticker"><div class="track" id="ticker"></div></div>
+
+<section class="sec paper" aria-labelledby="pulse-title">
+  <i class="orb right" data-par="0.12" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Market pulse</div>
+      <h2 class="title" id="pulse-title">Tape, unspooling.</h2>
+      <p class="lede">Five readings worked out from DexScreener data, refreshed each minute. They describe Solana at large, never Harrier's own results. If a source drops out, earlier good figures remain.</p>
+    </div>
+    <dl class="stats">{{stats}}</dl>
+  </div>
+</section>
+
+<section class="sec paper hairline" id="control" aria-labelledby="control-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Your side of the stick</div>
+      <h2 class="title" id="control-title">Shape how it hunts.</h2>
+      <p class="lede">Choose temperament, fence territory, decide exposure. This sketch shows where Harrier is heading.</p>
+    </div>
+    <ul class="grid four mt40">{{controls}}</ul>
+  </div>
+</section>
+
+{{bands}}
+
+<section class="sec hairline" id="route" aria-labelledby="route-title">
+  <i class="orb left" data-par="-0.14" aria-hidden="true"></i>
+  <i class="orb right" data-par="0.18" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Flight path</div>
+      <h2 class="title" id="route-title">Perch, scan, strike, return.</h2>
+      <p class="lede">How one pilot is meant to work through a single hunt. This is the design, still being built.</p>
+    </div>
+    <div class="route">
+      <svg class="route-svg" viewBox="0 0 1000 96" preserveAspectRatio="none" fill="none" aria-hidden="true"><path class="route-ghost" stroke-width="2" d="M125 62C210 62 290 30 375 30S540 62 625 62S790 30 875 30"/><path class="route-draw" pathLength="1" stroke-width="3" stroke-linecap="round" d="M125 62C210 62 290 30 375 30S540 62 625 62S790 30 875 30"/></svg>
+      <i class="route-line" aria-hidden="true"></i>
+      <ol>{{route}}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec fabric hairline" id="walk" aria-labelledby="walk-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Ground school</div>
+      <h2 class="title" id="walk-title">Five moves to airborne.</h2>
+      <p class="lede">Tap through the planned journey. Screens sketch intent; nothing shown has shipped.</p>
+    </div>
+    <div class="tabs mt32" role="tablist" aria-label="Setup sketches" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel" data-reveal>
+      <div class="plate"><div class="screen" id="screen"></div></div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec fabric hairline" id="follow" aria-labelledby="follow-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Sample flight</div>
+      <h2 class="title" id="follow-title">Trace one trade.</h2>
+      <p class="lede">One imaginary trade, sighting to landing, plus its rough ending when nobody wants to buy.</p>
+    </div>
+    <div class="card spot mt32" data-reveal>
+      <div class="flex-between">
+        <div><div class="eyebrow">Illustration · invented figures</div><p class="small">Nothing here reflects real funds.</p></div>
+        <div class="row branches" role="group" aria-label="Choose ending">
+          <button type="button" class="btn btn-sm" data-branch="clean" aria-pressed="false">Clean landing</button>
+          <button type="button" class="btn btn-sm" data-branch="stuck" aria-pressed="true">Rough landing</button>
+        </div>
+      </div>
+      <ol class="steps" id="steps" aria-label="Flight stages"></ol>
+      <div class="receipt">
+        <div><span class="pill" id="receipt-title"></span><ul class="mono" id="receipt-lines"></ul></div>
+        <div class="row">
+          <button type="button" class="btn btn-sm" id="play" aria-pressed="true">Pause</button>
+          <button type="button" class="btn btn-sm" id="next" aria-label="Advance one stage">Skip ›</button>
+        </div>
+      </div>
+      <p class="small" id="calm-note" hidden>Autoplay stays off: your device asks for less motion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper hairline" id="markets" aria-labelledby="markets-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Hunting grounds</div>
+      <h2 class="title" id="markets-title">Where Harrier looks.</h2>
+      <p class="lede">Below: Harrier's reserved row, followed by heavily boosted Solana names. Listing implies zero endorsement.</p>
+    </div>
+    <div class="board" data-reveal>
+      <div class="board-head"><h3 class="h3">Market Board</h3><span class="err" id="err" role="alert"></span></div>
+      <div class="labels" aria-hidden="true"><span>Token</span><span>Price</span><span>24h</span><span>Volume</span><span>Liquidity</span></div>
+      <div id="board">{{ownRow}}</div>
+    </div>
+    <div class="split mt40">
+      <div data-reveal>
+        <h3 class="h3">Flight plan venues</h3>
+        <ul class="venues mt32">{{venues}}</ul>
+        <p class="small">"Planned" means exactly that: zero connectors confirmed so far.</p>
+      </div>
+      <figure class="plate radar" data-reveal aria-label="Radar sweep around the Harrier mark"><s></s><i></i><i></i><i></i><img src="brand/harrier-mark.png" width="{{markW}}" height="{{markH}}" alt="Harrier mark"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec fabric" id="modes" aria-labelledby="modes-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Pick a temperament</div>
+      <h2 class="title" id="modes-title">Intelligence meets execution.</h2>
+      <p class="lede">Strict playbook or adaptive model: either should respect your fences, leaving an auditable trail. Neither promises better returns.</p>
+    </div>
+    <div class="grid modes mt40">
+      <article class="card spot" data-reveal>
+        <div class="plate" aria-hidden="true"><div class="line"><b>ENTER</b>pool depth clears minimum</div><div class="line"><b>LEAVE</b>gain or loss marker touched</div><div class="line"><b>HALT</b>today's budget spent</div></div>
+        <div class="body"><h3>Playbook pilot</h3><p>Written instructions, followed literally. Skipped chances get noted too, so silence is never a mystery.</p></div>
+      </article>
+      <article class="card spot" data-reveal>
+        <div class="plate" aria-hidden="true"><div class="wave">{{bars}}</div></div>
+        <div class="body"><h3>Model pilot</h3><p>Software judges validated price readings, choosing its moments. Widening your fences stays beyond its power.</p></div>
+      </article>
+    </div>
+    <div class="mt32"><a class="btn" href="#control">Review the guardrails →</a></div>
+  </div>
+</section>
+
+<section class="sec paper hairline" aria-labelledby="loops-title">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Wingbeats</div>
+      <h2 class="title" id="loops-title">Habits, on repeat.</h2>
+      <p class="lede">Four small animations for four ideas. Offscreen, they rest.</p>
+    </div>
+    <ul class="grid four mt40">{{loops}}</ul>
+  </div>
+</section>
+
+<section class="sec community" id="community" aria-labelledby="community-title">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">The roost</div>
+      <h2 class="title" id="community-title">One mint. Few channels.</h2>
+      <p class="lede">Genuine Harrier news gets printed here first. Blank spaces stay unannounced.</p>
+    </div>
+    <div class="ca-card ring" data-reveal>
+      <div><div class="eyebrow">Official mint · Solana</div><code class="mono">{{caText}}</code></div>
+      {{caCopy}}
+    </div>
+    <div class="grid two comm-grid">{{community}}</div>
+  </div>
+</section>
+
+<section class="sec paper hairline" id="faq" aria-labelledby="faq-title">
+  <i class="orb left" data-par="0.1" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Straight answers</div>
+      <h2 class="title" id="faq-title">Read ahead of takeoff.</h2>
+    </div>
+    <div class="faq">{{faq}}</div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cta-art" aria-hidden="true"><i></i><i></i><i></i><img src="brand/harrier-mark.png" width="{{markW}}" height="{{markH}}" alt=""></div>
+  <div class="cta-body" data-reveal>
+    <h2 class="title" id="cta-title">Trade smarter. Stay sharp.</h2>
+    <p>Harrier is still nesting. Meanwhile anyone may read prices, without wallets or sign-ups.</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="#markets">Jump to prices</a>
+      <a class="btn btn-lg" href="#follow">Replay the sample</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" aria-label="Harrier home"><img src="brand/harrier-mark.png" width="{{markW}}" height="{{markH}}" alt="Harrier logo"><span class="wordmark">Harrier</span></a>
+      <div><p class="tagline">Eyes high. Rules tight.</p><p>Autonomous strategy tooling, Solana native, under construction.</p></div>
+      <div class="round">{{social}}</div>
+    </div>
+    <div class="foot-links">
+      <nav aria-label="Footer">{{navLinks}}</nav>
+      <p>Speculative tokens are volatile. Nothing here counts as financial advice.</p>
+      <p>Harrier is independent. Venue and data-source names only say where prices originate or where pilots are planned to go.</p>
+      <p class="warn">Harrier staff don't message first. Nobody from Harrier needs recovery words, secret keys or coins.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

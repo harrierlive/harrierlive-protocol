@@ -1,0 +1,11 @@
+{
+  "name": "harrier",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "node scripts/serve.js",
+    "gates": "node scripts/suite.js"
+  }
+}
